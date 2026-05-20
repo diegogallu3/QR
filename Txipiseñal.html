@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Adiestramiento: Silbato Ultrasónico para Txipi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1A535C',
+                            teal: '#4ECDC4',
+                            yellow: '#FFE66D',
+                            coral: '#FF6B6B',
+                            light: '#F7FFF7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F7FFF7; color: #1A535C; }
+        .chart-wrapper { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 350px; max-height: 400px; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-brand-navy text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2 text-xl font-bold">
+                    <span class="text-2xl">🐕</span> <span>Entrenamiento PRO</span>
+                </div>
+                <div class="hidden md:block text-brand-teal font-medium">
+                    Programa específico para Txipi
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-brand-navy to-brand-teal text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6">La Txipiseñal</h1>
+            <p class="text-lg md:text-xl text-brand-light opacity-90 leading-relaxed mb-8">
+                Transforma los paseos caóticos en libertad controlada. Un manual paso a paso diseñado específicamente para Guada (y Curro sie quiere) en la aventura de educar la brillante pero testaruda mente de Txipi.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="bg-white/20 px-6 py-3 rounded-full font-semibold">📍 Objetivo: Soltar sin correa</div>
+                <div class="bg-white/20 px-6 py-3 rounded-full font-semibold">⏱️ Tiempo total: 10-12 semanas</div>
+                <div class="bg-white/20 px-6 py-3 rounded-full font-semibold">🔊 Herramienta: Silbato ultrasónico</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold text-brand-navy border-l-4 border-brand-coral pl-4">Introducción: La mente de Txipi (y los Jack Rusell)</h2>
+                <p class="text-lg leading-relaxed">
+                    Txipi ya tiene hábitos formados. Los Jack Russell son perros de caza por naturaleza; su instinto al ver un estímulo (un pájaro, otro perro) es perseguirlo. En el jardín responde porque no hay estímulos fuertes, pero en el parque su instinto supera a tu voz.
+                </p>
+                <p class="text-lg leading-relaxed">
+                    <strong>¿Por qué el silbato ultrasónico?</strong> La voz humana cambia con nuestras emociones. Si estás frustrado o asustado porque se escapa, el perro lo detecta y prefiere no volver. El silbato emite un sonido constante, agudo y sin emociones que corta el ruido ambiente del campo, creando un reflejo condicionado irresistible si se entrena correctamente.
+                </p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl shadow-xl border border-gray-100">
+                <h3 class="text-xl font-bold text-center mb-4">Perfil de Comportamiento</h3>
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-gray-500 mt-2 font-medium">Visualización de instintos naturales vs. control deseado.</p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-3xl shadow-xl p-8 border-t-8 border-brand-yellow">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-brand-navy mb-4">La Fórmula del Éxito</h2>
+                <p class="text-lg max-w-2xl mx-auto">Para que Txipi elija volver a ti en lugar de perseguir una ardilla, tu recompensa debe ser mejor que el entorno. Nunca uses su comida habitual.</p>
+            </div>
+            
+
+                <div class="col-span-1 md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-brand-light p-6 rounded-xl border-l-4 border-brand-teal">
+                        <div class="text-2xl mb-2">🌭</div>
+                        <h4 class="font-bold text-lg mb-2">Recompensas de alto valor</h4>
+                        <p>Pollo cocido, salchichas, o taquitos de queso. Solo recibe esto cuando suena el silbato. Si le das pienso seco, preferirá escaparse.</p>
+                    </div>
+                    <div class="bg-brand-light p-6 rounded-xl border-l-4 border-brand-coral">
+                        <div class="text-2xl mb-2">🔄</div>
+                        <h4 class="font-bold text-lg mb-2">Consistencia absoluta</h4>
+                        <p>2 pips cortos = Venir. Nunca toques el silbato por diversión o si no tienes un premio preparado en la mano.</p>
+                    </div>
+                    <div class="bg-brand-light p-6 rounded-xl border-l-4 border-brand-yellow">
+                        <div class="text-2xl mb-2">⏳</div>
+                        <h4 class="font-bold text-lg mb-2">Paciencia</h4>
+                        <p>Si avanzas demasiado rápido de etapa, arruinarás el condicionamiento. Construye una base sólida en casa primero.</p>
+                    </div>
+                    <div class="bg-brand-light p-6 rounded-xl border-l-4 border-brand-navy">
+                        <div class="text-2xl mb-2">🏃</div>
+                        <h4 class="font-bold text-lg mb-2">Sesiones cortas</h4>
+                        <p>Txipi se aburre rápido. Mejor 3 sesiones de 5 minutos al día que 1 hora continua. Termina siempre con un éxito.</p>
+                    </div>
+                </div>
+        </section>
+
+        <section class="space-y-12">
+            <h2 class="text-4xl font-extrabold text-center text-brand-navy">Plan de entrenamiento en 4 Fases</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="glass-card rounded-2xl shadow-lg border-t-8 border-brand-teal overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-brand-teal text-white font-bold py-1 px-4 rounded-bl-lg">Semanas 1-2</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Fase 1: La carga (en casa)</h3>
+                        <p class="text-gray-600 mb-6 border-b pb-4">Objetivo: Que Txipi asocie matemáticamente que Silbato = Tremebundo premiardo.</p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Ponte en el salón con Txipi cerca y premios en la mano. No le digas nada.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Da un pitido largo y claro con el silbato.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Inmediatamente (en menos de 1 segundo), dale el premio en la boca.</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg flex items-center gap-4">
+                            <div class="text-3xl">🗓️</div>
+                            <div>
+                                <p class="font-bold">Régimen</p>
+                                <p class="text-sm">7 días a la semana. 3 sesiones diarias de 3 minutos (10-15 repeticiones por sesión).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-lg border-t-8 border-brand-yellow overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-brand-yellow text-brand-navy font-bold py-1 px-4 rounded-bl-lg">Semanas 3-4</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Fase 2: El jardín</h3>
+                        <p class="text-gray-600 mb-6 border-b pb-4">Objetivo: Añadir distancia y distracciones muy leves en un entorno seguro.</p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Deja salir a Txipi al jardín. Espera a que esté un poco distraído oliendo algo.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Toca el silbato (dos pips cortos). Si te mira y viene, haz como si fuese ub hoyo en uno y dale su premio.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Si no viene, te has adelantado. Vuelve a la Fase 1 dos días más. Nunca repitas el silbido si ignora el primero.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg flex items-center gap-4">
+                            <div class="text-3xl">🗓️</div>
+                            <div>
+                                <p class="font-bold">Régimen</p>
+                                <p class="text-sm">5 días a la semana. 2 sesiones diarias de 5 minutos. Déjalo jugar entre llamadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-lg border-t-8 border-brand-coral overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-brand-coral text-white font-bold py-1 px-4 rounded-bl-lg">Semanas 5-8</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Fase 3: Parque con correa larga</h3>
+                        <p class="text-gray-600 mb-6 border-b pb-4">Objetivo: Vencer distracciones reales sin riesgo de escape. ¡Fase Crítica!</p>
+                        
+                        <div class="bg-brand-light p-3 rounded mb-4 text-sm font-semibold text-brand-navy border border-brand-teal">
+                            ⚠️ Requisito: Compra una correa de adiestramiento de 10 metros.
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Ve al parque. Déjalo olfatear con los 10m sueltos (arrastrando correa).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Toca el silbato (dos pips cortos). Si viene, premio máximo. Si te ignora (probable en Txipi), pisa la correa.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Dale un ligerísimo toque a la correa para romper su concentración hacia ti. Cuando llegue, premia igual.</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg flex items-center gap-4">
+                            <div class="text-3xl">🗓️</div>
+                            <div>
+                                <p class="font-bold">Régimen</p>
+                                <p class="text-sm">Durante los paseos diarios (4-5 veces por semana). Haz 5-6 llamadas aleatorias por paseo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl shadow-lg border-t-8 border-brand-navy overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-brand-navy text-white font-bold py-1 px-4 rounded-bl-lg">Semanas 9+</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Fase 4: Libertad en el Campo</h3>
+                        <p class="text-gray-600 mb-6 border-b pb-4">Objetivo: Fiabilidad sin correa en entornos de alta estimulación.</p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Elige un campo vallado o alejado de carreteras. Suelta la correa de 10m para que la arrastre.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Llámalo con el silbato cuando esté en un momento neutro, que no esté altamente concentrado.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-brand-navy text-white rounded-full w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>A medida que el éxito sea del 100%, empieza a quitarle la correa larga gradualmente. ¡Premia siempre!</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg flex items-center gap-4">
+                            <div class="text-3xl">🗓️</div>
+                            <div>
+                                <p class="font-bold">Régimen</p>
+                                <p class="text-sm">Mantenimiento de por vida. Silba 2-3 veces por paseo libre para reforzar, aunque no quieras atarlo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-3xl shadow-xl p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-brand-navy mb-4">Proyección de éxito del entrenamiento</h2>
+                <p class="text-lg text-gray-600">No te desanimes en la Fase 3. Es normal que la efectividad baje cuando introduces distracciones reales del parque. Mantén la consistencia y la curva subirá.</p>
+            </div>
+            <div class="chart-wrapper h-[400px] max-w-4xl mx-auto">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-navy text-white text-center py-8 mt-12">
+        <p class="text-brand-teal font-semibold text-lg mb-2">Recuerda: Un silbato no es magia, es condicionamiento.</p>
+        <p class="text-sm opacity-75 max-w-2xl mx-auto px-4">Si el Txipi falla, la distracción era demasiado grande para su nivel actual de entrenamiento. Da un paso atrás, mejora el premio y vuelve a intentarlo.</p>
+    </footer>
+
+    <script>
+        // DOMContentLoaded guarantees that elements like canvas are fully parsed.
+        window.addEventListener('DOMContentLoaded', () => {
+            const splitStr = (str) => {
+                if(str.length <= 16) return str;
+                let words = str.split(' ');
+                let lines = [];
+                let curr = '';
+                words.forEach(w => {
+                    if((curr + w).length > 16) {
+                        if(curr.trim() !== '') lines.push(curr.trim());
+                        curr = w + ' ';
+                    } else {
+                        curr += w + ' ';
+                    }
+                });
+                if(curr.trim() !== '') lines.push(curr.trim());
+                return lines;
+            };
+
+            const tcb = {
+                title: function(items) {
+                    let lbl = items[0].chart.data.labels[items[0].dataIndex];
+                    return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+                }
+            };
+
+            // 1. Radar Chart Initialization with safe element checking
+            const radarCanvas = document.getElementById('radarChart');
+            if (radarCanvas) {
+                const ctxRadar = radarCanvas.getContext('2d');
+                const radarLabels = [
+                    'Instinto de Caza y Presa',
+                    'Nivel de Energía y Actividad',
+                    'Capacidad de Concentración',
+                    'Independencia y Testarudez',
+                    'Respuesta a Estímulos Visuales'
+                ].map(splitStr);
+
+                new Chart(ctxRadar, {
+                    type: 'radar',
+                    data: {
+                        labels: radarLabels,
+                        datasets: [{
+                            label: 'Perfil Típico Jack Russell',
+                            data: [95, 90, 40, 85, 90],
+                            backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                            borderColor: '#FF6B6B',
+                            pointBackgroundColor: '#FF6B6B',
+                            borderWidth: 2
+                        }, {
+                            label: 'Perro Entrenado Ideal',
+                            data: [50, 70, 90, 30, 40],
+                            backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                            borderColor: '#4ECDC4',
+                            pointBackgroundColor: '#4ECDC4',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: { callbacks: tcb }
+                        },
+                        scales: {
+                            r: {
+                                angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                                grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                                pointLabels: { font: { size: 11, family: 'system-ui' }, color: '#1A535C' },
+                                suggestedMin: 0,
+                                suggestedMax: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. Donut Chart Initialization with safe element checking
+            const donutCanvas = document.getElementById('donutChart');
+            if (donutCanvas) {
+                const ctxDonut = donutCanvas.getContext('2d');
+                const donutLabels = [
+                    'Premios de Alto Valor (Imprescindible)',
+                    'Repeticiones Cortas y Diarias',
+                    'Manejo del Entorno Seguro'
+                ].map(splitStr);
+
+                new Chart(ctxDonut, {
+                    type: 'doughnut',
+                    data: {
+                        labels: donutLabels,
+                        datasets: [{
+                            data: [50, 30, 20],
+                            backgroundColor: ['#FF6B6B', '#FFE66D', '#4ECDC4'],
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { padding: 20, font: { family: 'system-ui' } } },
+                            tooltip: { callbacks: tcb }
+                        }
+                    }
+                });
+            }
+
+            // 3. Line Chart Initialization with safe element checking
+            const lineCanvas = document.getElementById('lineChart');
+            if (lineCanvas) {
+                const ctxLine = lineCanvas.getContext('2d');
+                const lineLabels = [
+                    'Semana 1 (Casa)', 'Semana 2 (Casa)', 'Semana 3 (Jardín)', 
+                    'Semana 4 (Jardín)', 'Semana 5 (Parque Correa)', 'Semana 6 (Parque Correa)', 
+                    'Semana 7 (Parque Correa)', 'Semana 8 (Parque Correa)', 'Semana 9 (Campo)', 'Semana 10 (Campo)', 'Semana 11 (Campo)', 'Semana 12 (Campo)', 'Semana 13+ (Hábito)'
+                ].map(splitStr);
+
+                new Chart(ctxLine, {
+                    type: 'line',
+                    data: {
+                        labels: lineLabels,
+                        datasets: [{
+                            label: 'Porcentaje de Acudida al Silbato',
+                            data: [80, 95, 75, 90, 45, 60, 70, 78, 80, 85, 89, 93, 97],
+                            borderColor: '#1A535C',
+                            backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#FF6B6B',
+                            pointRadius: 5,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: tcb }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                title: { display: true, text: 'Tasa de Éxito (%)' },
+                                grid: { color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 10 } }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
